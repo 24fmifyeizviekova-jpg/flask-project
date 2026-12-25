@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна сторінка</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Мій пет проект на Flask!</h1>
+        {% if g.user %}
+        <p>Вітаємо, {{ g.user['username'] }}!</p>
+        <p><a href="/logout">Вийти</a></p>
+        {% else %}
+        <p><a href="/login">Увійти</a> | <a href="/register">Реєстрація</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>
