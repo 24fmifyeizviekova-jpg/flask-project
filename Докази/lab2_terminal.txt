@@ -1,0 +1,239 @@
+Лабораторна робота №2. Фактичні команди та результати локального виконання.
+
+$ git add .
+
+$ git commit -m Додано стилі макета та контейнера
+[main 1e8cc5f] Додано стилі макета та контейнера
+ 1 file changed, 18 insertions(+)
+ create mode 100644 static/style.css
+
+$ git add .
+
+$ git commit -m Додано стилі для елементів input
+[main ee70ec6] Додано стилі для елементів input
+ 1 file changed, 8 insertions(+)
+
+$ git add .
+
+$ git commit -m Додано стилі для кнопок та гіперпосилань
+[main da63b2d] Додано стилі для кнопок та гіперпосилань
+ 1 file changed, 12 insertions(+)
+
+$ git add .
+
+$ git commit -m Підключено static/style.css до шаблонів
+[main 46ab8c4] Підключено static/style.css до шаблонів
+ 3 files changed, 19 insertions(+), 7 deletions(-)
+
+$ git log --oneline -4
+46ab8c4 Підключено static/style.css до шаблонів
+da63b2d Додано стилі для кнопок та гіперпосилань
+ee70ec6 Додано стилі для елементів input
+1e8cc5f Додано стилі макета та контейнера
+
+$ git rebase -i HEAD~4
+Rebasing (2/4)
+Rebasing (3/4)
+[detached HEAD d03a7a3] Додано базову таблицю стилів static/style.css
+ Date: Fri Dec 25 21:20:15 2026 +0100
+ 1 file changed, 38 insertions(+)
+ create mode 100644 static/style.css
+Rebasing (4/4)
+Successfully rebased and updated refs/heads/main.
+
+$ git log --oneline -3
+710d895 Підключено static/style.css до шаблонів
+d03a7a3 Додано базову таблицю стилів static/style.css
+cc185a5 Об’єднано маршрути реєстрації та авторизації
+
+$ git switch -c feature-database
+Switched to a new branch 'feature-database'
+
+$ git add .
+
+$ git commit -m Додано конфігурацію SQLite та схему бази даних
+[feature-database e94fbb5] Додано конфігурацію SQLite та схему бази даних
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 schema.sql
+
+$ git rev-parse HEAD
+e94fbb526cf580566e1cfb82a6f29de7da32ed5f
+
+$ git add .
+
+$ git commit -m Додано експериментальний маршрут debug-db
+[feature-database ff4cc93] Додано експериментальний маршрут debug-db
+ 1 file changed, 4 insertions(+)
+
+$ git rev-parse HEAD
+ff4cc938faee4b97a1d569d81db2cb5850c6be7a
+
+$ git log --oneline -2
+ff4cc93 Додано експериментальний маршрут debug-db
+e94fbb5 Додано конфігурацію SQLite та схему бази даних
+
+$ git switch main
+Switched to branch 'main'
+
+$ git cherry-pick e94fbb526cf580566e1cfb82a6f29de7da32ed5f
+[main e94fbb5] Додано конфігурацію SQLite та схему бази даних
+ Date: Fri Dec 25 21:20:15 2026 +0100
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 schema.sql
+
+$ git rev-parse HEAD
+e94fbb526cf580566e1cfb82a6f29de7da32ed5f
+
+Перевірка: schema.sql існує, /debug-db відсутній.
+$ git add .
+
+$ git commit -m Помилкова назва шаблону реєстрації
+[main d695ba5] Помилкова назва шаблону реєстрації
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git rev-parse HEAD
+d695ba58850668b6ddbcf70af12da3e37bb002df
+
+$ git add .
+
+$ git commit -m Описано підключення до БД
+[main d770d28] Описано підключення до БД
+ 1 file changed, 1 insertion(+)
+
+$ git add .
+
+$ git commit -m Описано закриття БД
+[main 17e353d] Описано закриття БД
+ 1 file changed, 1 insertion(+)
+
+$ git add .
+
+$ git commit -m Описано секретний ключ
+[main 6d4165c] Описано секретний ключ
+ 1 file changed, 1 insertion(+)
+
+$ git bisect start
+status: waiting for both 'good' and 'bad' commits
+
+$ git bisect bad
+status: waiting for 'good' commit(s), 'bad' commit known
+
+$ git bisect good e94fbb526cf580566e1cfb82a6f29de7da32ed5f
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[d770d2848aa2369178239418107f52b8ac731214] Описано підключення до БД
+
+$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[d695ba58850668b6ddbcf70af12da3e37bb002df] Помилкова назва шаблону реєстрації
+
+$ git bisect bad
+d695ba58850668b6ddbcf70af12da3e37bb002df is the first 'bad' commit
+commit d695ba58850668b6ddbcf70af12da3e37bb002df
+Author: Eva Izvekova <eva@example.invalid>
+Date:   Fri Dec 25 21:20:15 2026 +0100
+
+    Помилкова назва шаблону реєстрації
+
+ app.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git bisect reset
+Previous HEAD position was d695ba5 Помилкова назва шаблону реєстрації
+Switched to branch 'main'
+
+$ git add .
+
+$ git commit -m Виправлено шаблон реєстрації
+[main 94f22fa] Виправлено шаблон реєстрації
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git branch -D feature-database
+Deleted branch feature-database (was ff4cc93).
+
+$ git reflog
+94f22fa HEAD@{0}: commit: Виправлено шаблон реєстрації
+6d4165c HEAD@{1}: checkout: moving from d695ba58850668b6ddbcf70af12da3e37bb002df to main
+d695ba5 HEAD@{2}: checkout: moving from d770d2848aa2369178239418107f52b8ac731214 to d695ba58850668b6ddbcf70af12da3e37bb002df
+d770d28 HEAD@{3}: checkout: moving from main to d770d2848aa2369178239418107f52b8ac731214
+6d4165c HEAD@{4}: commit: Описано секретний ключ
+17e353d HEAD@{5}: commit: Описано закриття БД
+d770d28 HEAD@{6}: commit: Описано підключення до БД
+d695ba5 HEAD@{7}: commit: Помилкова назва шаблону реєстрації
+e94fbb5 HEAD@{8}: cherry-pick: Додано конфігурацію SQLite та схему бази даних
+710d895 HEAD@{9}: checkout: moving from feature-database to main
+ff4cc93 HEAD@{10}: commit: Додано експериментальний маршрут debug-db
+e94fbb5 HEAD@{11}: commit: Додано конфігурацію SQLite та схему бази даних
+710d895 HEAD@{12}: checkout: moving from main to feature-database
+710d895 HEAD@{13}: rebase (finish): returning to refs/heads/main
+710d895 HEAD@{14}: rebase (pick): Підключено static/style.css до шаблонів
+d03a7a3 HEAD@{15}: rebase (squash): Додано базову таблицю стилів static/style.css
+f2a396b HEAD@{16}: rebase (squash): # This is a combination of 2 commits.
+1e8cc5f HEAD@{17}: rebase (start): checkout HEAD~4
+46ab8c4 HEAD@{18}: commit: Підключено static/style.css до шаблонів
+da63b2d HEAD@{19}: commit: Додано стилі для кнопок та гіперпосилань
+ee70ec6 HEAD@{20}: commit: Додано стилі для елементів input
+1e8cc5f HEAD@{21}: commit: Додано стилі макета та контейнера
+cc185a5 HEAD@{22}: commit (merge): Об’єднано маршрути реєстрації та авторизації
+fc5f517 HEAD@{23}: merge feature-register-ui: Fast-forward
+d7d67d2 HEAD@{24}: checkout: moving from feature-login-ui to main
+7b7eeac HEAD@{25}: commit: Додано інтерфейс авторизації
+d7d67d2 HEAD@{26}: checkout: moving from main to feature-login-ui
+d7d67d2 HEAD@{27}: checkout: moving from feature-register-ui to main
+fc5f517 HEAD@{28}: commit: Додано технічний коментар
+38d9349 HEAD@{29}: checkout: moving from main to feature-register-ui
+d7d67d2 HEAD@{30}: checkout: moving from feature-register-ui to main
+38d9349 HEAD@{31}: reset: moving to HEAD
+38d9349 HEAD@{32}: commit: Додано інтерфейс реєстрації
+d7d67d2 HEAD@{33}: checkout: moving from main to feature-register-ui
+d7d67d2 HEAD@{34}: commit: Змінено заголовок головної сторінки
+bbd47c5 HEAD@{35}: reset: moving to HEAD~1
+7838b20 HEAD@{36}: commit: Оновлено заголовок
+bbd47c5 HEAD@{37}: revert: Revert "Додано тестовий маршрут"
+4fcc9d5 HEAD@{38}: commit: Додано тестовий маршрут
+0ea9928 HEAD@{39}: commit: Видалено тестову конфігурацію
+be7fd8c HEAD@{40}: commit: Додано тестову конфігурацію
+ba65e94 HEAD@{41}: commit (amend): Додано базовий шаблон index.html
+b2666d1 HEAD@{42}: commit: Додано голвну стрінку
+60ef49b HEAD@{43}: commit: Додано базовий каркас сервера app.py
+dc8d2e4 HEAD@{44}: commit (initial): Ініціалізація проєкту, додано .gitignore та залежності
+
+$ git branch feature-database-restored ff4cc938faee4b97a1d569d81db2cb5850c6be7a
+
+$ git blame -L 24,31 app.py
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 24) def init_db():
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 25)     with app.app_context():
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 26)         db = get_db()
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 27)         with open(os.path.join(app.root_path, 'schema.sql'), mode='r', encoding='utf-8') as f:
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 28)             db.cursor().executescript(f.read())
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 29)         db.commit()
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 30) 
+e94fbb5 (Eva Izvekova 2026-12-25 21:20:15 +0100 31) init_db()
+
+$ git tag lab2
+
+$ git log --oneline --graph --all
+* ff4cc93 Додано експериментальний маршрут debug-db
+| * 94f22fa Виправлено шаблон реєстрації
+| * 6d4165c Описано секретний ключ
+| * 17e353d Описано закриття БД
+| * d770d28 Описано підключення до БД
+| * d695ba5 Помилкова назва шаблону реєстрації
+|/  
+* e94fbb5 Додано конфігурацію SQLite та схему бази даних
+* 710d895 Підключено static/style.css до шаблонів
+* d03a7a3 Додано базову таблицю стилів static/style.css
+*   cc185a5 Об’єднано маршрути реєстрації та авторизації
+|\  
+| * 7b7eeac Додано інтерфейс авторизації
+* | fc5f517 Додано технічний коментар
+* | 38d9349 Додано інтерфейс реєстрації
+|/  
+* d7d67d2 Змінено заголовок головної сторінки
+* bbd47c5 Revert "Додано тестовий маршрут"
+* 4fcc9d5 Додано тестовий маршрут
+* 0ea9928 Видалено тестову конфігурацію
+* be7fd8c Додано тестову конфігурацію
+* ba65e94 Додано базовий шаблон index.html
+* 60ef49b Додано базовий каркас сервера app.py
+* dc8d2e4 Ініціалізація проєкту, додано .gitignore та залежності
+

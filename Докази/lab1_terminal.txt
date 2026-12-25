@@ -1,0 +1,197 @@
+Лабораторна робота №1. Фактичні команди та результати локального виконання.
+
+$ git init -b main
+Initialized empty Git repository in /workspace/scratch/c2471d246b05/work/Flask_Labs/flask_app/.git/
+
+$ git config user.name Eva Izvekova
+
+$ git config user.email eva@example.invalid
+
+$ git add .
+
+$ git commit -m Ініціалізація проєкту, додано .gitignore та залежності
+[main (root-commit) dc8d2e4] Ініціалізація проєкту, додано .gitignore та залежності
+ 2 files changed, 16 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 requirements.txt
+
+$ git add app.py
+
+$ git commit -m Додано базовий каркас сервера app.py
+[main 60ef49b] Додано базовий каркас сервера app.py
+ 1 file changed, 10 insertions(+)
+ create mode 100644 app.py
+
+$ git add .
+
+$ git commit -m Додано голвну стрінку
+[main b2666d1] Додано голвну стрінку
+ 1 file changed, 10 insertions(+)
+ create mode 100644 templates/index.html
+
+$ git commit --amend -m Додано базовий шаблон index.html
+[main ba65e94] Додано базовий шаблон index.html
+ Date: Fri Dec 25 21:20:15 2026 +0100
+ 1 file changed, 10 insertions(+)
+ create mode 100644 templates/index.html
+
+$ git status --short
+ M app.py
+
+$ git restore app.py
+
+$ git status --short
+
+$ git add .
+
+$ git commit -m Додано тестову конфігурацію
+[main be7fd8c] Додано тестову конфігурацію
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test_config.py
+
+$ git rm test_config.py
+rm 'test_config.py'
+
+$ git commit -m Видалено тестову конфігурацію
+[main 0ea9928] Видалено тестову конфігурацію
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 test_config.py
+
+$ git add .
+
+$ git commit -m Додано тестовий маршрут
+[main 4fcc9d5] Додано тестовий маршрут
+ 1 file changed, 4 insertions(+)
+
+$ git revert --no-edit HEAD
+[main bbd47c5] Revert "Додано тестовий маршрут"
+ Date: Fri Dec 25 21:20:15 2026 +0100
+ 1 file changed, 4 deletions(-)
+
+$ git add .
+
+$ git commit -m Оновлено заголовок
+[main 7838b20] Оновлено заголовок
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git reset --soft HEAD~1
+
+$ git status --short
+M  templates/index.html
+
+$ git commit -m Змінено заголовок головної сторінки
+[main d7d67d2] Змінено заголовок головної сторінки
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch -c feature-register-ui
+Switched to a new branch 'feature-register-ui'
+
+$ git add .
+
+$ git commit -m Додано інтерфейс реєстрації
+[feature-register-ui 38d9349] Додано інтерфейс реєстрації
+ 2 files changed, 21 insertions(+)
+ create mode 100644 templates/register.html
+
+$ git stash push -m Незавершені технічні коментарі
+Saved working directory and index state On feature-register-ui: Незавершені технічні коментарі
+
+$ git switch main
+Switched to branch 'main'
+
+$ git status --short
+
+$ git switch feature-register-ui
+Switched to branch 'feature-register-ui'
+
+$ git stash pop
+On branch feature-register-ui
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   app.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (b92eb29bc06e730bcac58017e8dceb86213c4c70)
+
+$ git add .
+
+$ git commit -m Додано технічний коментар
+[feature-register-ui fc5f517] Додано технічний коментар
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch main
+Switched to branch 'main'
+
+$ git switch -c feature-login-ui
+Switched to a new branch 'feature-login-ui'
+
+$ git add .
+
+$ git commit -m Додано інтерфейс авторизації
+[feature-login-ui 7b7eeac] Додано інтерфейс авторизації
+ 2 files changed, 21 insertions(+)
+ create mode 100644 templates/login.html
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge --no-edit feature-register-ui
+Updating d7d67d2..fc5f517
+Fast-forward
+ app.py                  |  6 +++++-
+ templates/register.html | 17 +++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+ create mode 100644 templates/register.html
+
+$ git merge --no-edit feature-login-ui
+Auto-merging app.py
+CONFLICT (content): Merge conflict in app.py
+Automatic merge failed; fix conflicts and then commit the result.
+
+from flask import Flask, render_template
+
+app = Flask(__name__)  # Створення екземпляра Flask
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+<<<<<<< HEAD
+@app.route('/register')
+def register():
+    return render_template('register.html')
+=======
+@app.route('/login')
+def login():
+    return render_template('login.html')
+>>>>>>> feature-login-ui
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+$ git add app.py
+
+$ git commit -m Об’єднано маршрути реєстрації та авторизації
+[main cc185a5] Об’єднано маршрути реєстрації та авторизації
+
+$ git tag lab1
+
+$ git log --all --oneline --graph
+*   cc185a5 Об’єднано маршрути реєстрації та авторизації
+|\  
+| * 7b7eeac Додано інтерфейс авторизації
+* | fc5f517 Додано технічний коментар
+* | 38d9349 Додано інтерфейс реєстрації
+|/  
+* d7d67d2 Змінено заголовок головної сторінки
+* bbd47c5 Revert "Додано тестовий маршрут"
+* 4fcc9d5 Додано тестовий маршрут
+* 0ea9928 Видалено тестову конфігурацію
+* be7fd8c Додано тестову конфігурацію
+* ba65e94 Додано базовий шаблон index.html
+* 60ef49b Додано базовий каркас сервера app.py
+* dc8d2e4 Ініціалізація проєкту, додано .gitignore та залежності
+
+$ git status --short
+
